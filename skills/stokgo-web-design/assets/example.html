@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Service desk · Requests</title>
+  <link rel="stylesheet" href="stokgo.css">
+  <style>
+    body { margin: 0 }
+    header, main { width: min(1120px,calc(100% - 32px)); margin: auto }
+    header { position: sticky; top: 8px; z-index: 1; margin-top: 8px; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between }
+    header strong { font: 750 1.25rem var(--heading); letter-spacing: -.04em }
+    header small, main > p, dialog p { color: var(--muted) }
+    main { padding: clamp(32px,6vw,76px) 0 72px }
+    main > p { margin: 10px 0 32px }
+    .workload { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 32px }
+    .workload > div { padding: clamp(16px,3vw,32px) }
+    .workload > div:first-child { background: var(--leaf); color: white }
+    .workload > div:last-child { background: var(--amber-fill); color: var(--amber-text) }
+    .workload b { display: block; font: 700 2.5rem var(--heading) }
+    #due[aria-pressed="true"] { background: var(--leaf); color: white }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px }
+    dialog { width: min(420px,calc(100% - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink) }
+    dialog::backdrop { background: #102d2355 }
+    [hidden] { display: none !important }
+  </style>
+</head>
+<body class="sg">
+  <header class="sg-glass"><strong>Service desk</strong><small>Operations</small></header>
+  <main>
+    <h1>Service requests</h1>
+    <p>Work scheduled for 15 June.</p>
+    <section class="workload" aria-label="Workload">
+      <div>Open requests<b>2</b></div><div>Due today<b>1</b></div>
+    </section>
+    <section aria-labelledby="queue">
+      <div class="toolbar"><h2 id="queue">Work queue</h2><button class="sg-button sg-primary" id="due" aria-pressed="false">Due today only</button></div>
+      <table class="sg-table">
+        <thead><tr><th scope="col">Request</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr data-due="true" data-detail="The service window closes at 16:00 on 15 June.">
+            <td><strong>Cooling system inspection</strong></td><td data-label="Owner">Facilities</td>
+            <td data-label="Status"><span class="sg-status" data-state="due">Due today</span></td>
+            <td class="sg-actions"><button class="sg-button" aria-label="View cooling system inspection">View request</button></td>
+          </tr>
+          <tr data-due="false" data-detail="The north entrance is scheduled for inspection on 17 June.">
+            <td><strong>Entrance access review</strong></td><td data-label="Owner">Security</td>
+            <td data-label="Status"><span class="sg-status" data-state="ready">Scheduled</span></td>
+            <td class="sg-actions"><button class="sg-button" aria-label="View entrance access review">View request</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <dialog aria-labelledby="detail-title">
+    <h2 id="detail-title"></h2><p id="detail-text"></p>
+    <form method="dialog"><button class="sg-button" autofocus>Close</button></form>
+  </dialog>
+  <script>
+    const filter = document.getElementById("due");
+    filter.addEventListener("click", () => {
+      const selected = filter.getAttribute("aria-pressed") === "false";
+      filter.setAttribute("aria-pressed", String(selected));
+      for (const row of document.querySelectorAll("tbody tr")) row.hidden = selected && row.dataset.due !== "true";
+    });
+    const dialog = document.querySelector("dialog");
+    for (const button of document.querySelectorAll(".sg-actions button")) {
+      button.addEventListener("click", () => {
+        const row = button.closest("tr");
+        document.getElementById("detail-title").textContent = row.cells[0].textContent;
+        document.getElementById("detail-text").textContent = row.dataset.detail;
+        dialog.showModal();
+      });
+    }
+  </script>
+</body>
+</html>

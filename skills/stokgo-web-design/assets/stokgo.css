@@ -1,0 +1,95 @@
+@font-face {
+  font-family: "StokGo Manrope";
+  src: url("fonts/manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "StokGo DM Sans";
+  src: url("fonts/dm-sans-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "StokGo DM Sans";
+  src: url("fonts/dm-sans-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "StokGo DM Sans";
+  src: url("fonts/dm-sans-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.sg {
+  --page: #fff;
+  --ink: #182b26;
+  --muted: #57665f;
+  --leaf: #004a38;
+  --mint: #e5f5eb;
+  --sun: #ffc751;
+  --amber-text: #78500d;
+  --amber-fill: #fff2cd;
+  --line: #dbe5df;
+  --edge: #b8c9c0;
+  --chilli: #a83d29;
+  --blush: #ffebe3;
+  --heading: "StokGo Manrope", system-ui, sans-serif;
+  --body: "StokGo DM Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  font: 1rem/1.5 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.sg, .sg * { box-sizing: border-box }
+.sg a { color: var(--leaf) }
+.sg h1, .sg h2, .sg button { font-family: var(--heading) }
+.sg h1 { margin: 0; font-size: clamp(2.1rem, 3.65vw, 3.5rem); line-height: 1.05; letter-spacing: -.05em }
+.sg h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.03em }
+.sg :focus-visible { outline: 3px solid #15765a; outline-offset: 3px }
+.sg .sg-glass {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.84);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: inset 0 1px #fff, 0 2px 7px #0b543811;
+}
+.sg .sg-button {
+  appearance: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 9px 16px;
+  font-size: .9rem;
+  font-weight: 700;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  color: var(--leaf);
+  background: var(--page);
+  cursor: pointer;
+}
+.sg .sg-button:hover { background: var(--mint) }
+.sg .sg-primary { background: var(--sun); color: #302412; border: 0; box-shadow: none }
+.sg .sg-primary:hover { background: #f6b537 }
+.sg .sg-primary:active { background: #eaaa30; transform: none }
+.sg .sg-table { width: 100%; border-collapse: collapse; text-align: left }
+.sg .sg-table th, .sg .sg-table td { padding: 12px 16px; border-bottom: 1px solid var(--line) }
+.sg .sg-table th { color: var(--leaf); background: #f1f7f3; font-weight: 600 }
+.sg .sg-status { display: inline-block; padding: 3px 9px; border-radius: 5px; font-size: .82rem; font-weight: 600 }
+.sg .sg-status[data-state="ready"] { color: var(--leaf); background: var(--mint) }
+.sg .sg-status[data-state="due"] { color: var(--amber-text); background: var(--amber-fill) }
+.sg .sg-status[data-state="blocked"] { color: var(--chilli); background: var(--blush) }
+@media screen and (max-width: 767px) {
+  .sg .sg-table { display: block }
+  .sg .sg-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .sg .sg-table tbody { display: grid; gap: 10px }
+  .sg .sg-table tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 9px }
+  .sg .sg-table td { display: block; min-width: 0; overflow-wrap: anywhere; border: 0; padding: 0 }
+  .sg .sg-table td:first-child, .sg .sg-table .sg-actions { grid-column: 1/-1 }
+  .sg .sg-table td[data-label]::before { display: block; content: attr(data-label); font-size: .75rem; color: var(--muted); margin-bottom: 3px }
+  .sg .sg-actions .sg-button { width: 100% }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sg .sg-glass { background: white; backdrop-filter: none; -webkit-backdrop-filter: none }
+}

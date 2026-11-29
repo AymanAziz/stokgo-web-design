@@ -1,0 +1,4 @@
+interface:
+  display_name: "StokGo Web Design"
+  short_description: "Apply the approved StokGo white-and-glass web style"
+  default_prompt: "Use $stokgo-web-design to design this website with the approved StokGo look and its own branding."
